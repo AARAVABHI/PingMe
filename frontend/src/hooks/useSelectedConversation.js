@@ -42,7 +42,9 @@ function mapUserToConversation({ user, messages, authUser, onlineUsers }) {
 }
 
 export function useSelectedConversation() {
-  const activeConversationId = useChatStore((state) => state.activeConversationId);
+  const activeConversationId = useChatStore(
+    (state) => state.activeConversationId,
+  );
   const conversations = useChatStore((state) => state.conversations);
   const users = useChatStore((state) => state.users);
   const messages = useChatStore((state) => state.messages);
@@ -53,12 +55,19 @@ export function useSelectedConversation() {
   const isLargeScreen = useMediaQuery("(min-width: 1024px)");
 
   const selectedUser = activeConversationId
-    ? users.find((user) => user._id === activeConversationId) ||
-      conversations.find((user) => user._id === activeConversationId)
+    ? users.find((user) => String(user._id) === String(activeConversationId)) ||
+      conversations.find(
+        (user) => String(user._id) === String(activeConversationId),
+      )
     : null;
 
   const activeConversation = selectedUser
-    ? mapUserToConversation({ user: selectedUser, messages, authUser, onlineUsers })
+    ? mapUserToConversation({
+        user: selectedUser,
+        messages,
+        authUser,
+        onlineUsers,
+      })
     : null;
 
   return {

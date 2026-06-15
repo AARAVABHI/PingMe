@@ -116,9 +116,11 @@ export const useChatStore = create(
         set((state) => ({
           activeConversationId,
           selectedUser:
-            state.users.find((user) => user._id === activeConversationId) ||
+            state.users.find(
+              (user) => String(user._id) === String(activeConversationId),
+            ) ||
             state.conversations.find(
-              (user) => user._id === activeConversationId,
+              (user) => String(user._id) === String(activeConversationId),
             ) ||
             null,
           messages: activeConversationId ? state.messages : [],
